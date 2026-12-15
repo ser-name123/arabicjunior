@@ -51,7 +51,7 @@ const renderLinks = (text: string, keyBase: string): React.ReactNode[] => {
 
 /** **bold** and links within one line. */
 export const renderInline = (text: string, keyBase = "i"): React.ReactNode[] =>
-  text.split(/(\*\*[^*]+\*\*)/g).flatMap((part, index) =>
+  text.split(/(\*\*[^*]+\*\*)/g).flatMap<React.ReactNode>((part, index) =>
     part.startsWith("**") && part.endsWith("**") && part.length > 4
       ? [
           <strong key={`${keyBase}-b${index}`} className="font-semibold text-neutral-800">
